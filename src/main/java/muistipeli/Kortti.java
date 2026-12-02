@@ -5,8 +5,7 @@ package muistipeli;
  *
  * <p>
  * Kortilla on merkki, esimerkiksi {@code "A"}, ja tieto siitä, onko kuvapuoli
- * ylöspäin. Kortti ei tunne lautaa eikä vuoroja: sen voi kääntää, vaikka pelin
- * sääntö ei sitä sallisi. Säännöt ovat {@link Lauta}-luokassa.
+ * ylöspäin. Kortti ei tunne lautaa eikä vuoroja. Säännöt ovat {@link Lauta}-luokassa.
  */
 public class Kortti {
 
@@ -17,12 +16,13 @@ public class Kortti {
      * Luo kortin kuvapuoli alaspäin.
      *
      * @param merkki näkyvä merkki, kun kortti on kuvapuoli ylöspäin
-     * @throws IllegalArgumentException jos {@code merkki} on {@code null} tai
-     *                                  tyhjä, myös pelkkiä välilyöntejä
+     * @throws IllegalArgumentException jos {@code merkki} on {@code null} tai tyhjä
      */
     public Kortti(String merkki) {
-        // TODO: hylkaa null ja tyhja merkki IllegalArgumentExceptionilla.
-        // Tallenna merkki. Uusi kortti on kuvapuoli alaspain.
+        // TODO: jos merkki on null tai merkki.isBlank(), heitä
+        // new IllegalArgumentException("Symboli puuttuu.");
+        // Tallenna merkki kenttään this.merkki.
+        // Älä käännä korttia: kuvapuoliYlos jää false.
         this.merkki = merkki;
     }
 
@@ -32,7 +32,7 @@ public class Kortti {
      * @return konstruktorissa annettu merkki
      */
     public String haeMerkki() {
-        // TODO: palauta merkki.
+        // TODO: palauta kenttä merkki.
         return null;
     }
 
@@ -42,21 +42,21 @@ public class Kortti {
      * @return {@code true} jos kuvapuoli on ylöspäin
      */
     public boolean onkoKuvapuoliYlos() {
-        // TODO: palauta true, kun kortti on kaannetty kuvapuoli ylospain.
+        // TODO: palauta kenttä kuvapuoliYlos.
         return false;
     }
 
     /**
-     * Kääntää kortin kuvapuoli ylöspäin. Jos se on jo ylöspäin, kortti ei muutu.
+     * Kääntää kortin kuvapuoli ylöspäin. Toinen kutsu ei muuta korttia.
      */
     public void kaannaYlos() {
-        // TODO: aseta kuvapuoli ylospain.
+        // TODO: aseta kuvapuoliYlos = true.
     }
 
     /**
-     * Kääntää kortin kuvapuoli alaspäin. Jos se on jo alaspäin, kortti ei muutu.
+     * Kääntää kortin kuvapuoli alaspäin. Toinen kutsu ei muuta korttia.
      */
     public void kaannaAlas() {
-        // TODO: aseta kuvapuoli alaspain.
+        // TODO: aseta kuvapuoliYlos = false.
     }
 }
