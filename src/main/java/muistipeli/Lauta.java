@@ -328,8 +328,9 @@ public class Lauta {
         }
         rakentaja.append('\n');
         for (int rivi = 0; rivi < rivit; rivi++) {
-            rakentaja.append(' ');
+            rakentaja.append(rivi + 1);
             for(int sarake = 0; sarake < sarakkeet; sarake++) {
+                rakentaja.append(' ');
                 Kortti kortti = kortit[rivi][sarake];
                 //selvitetään onko kortti nyt ylöspäin käännetty
                 if(kortti.onkoKuvapuoliYlos()) {
