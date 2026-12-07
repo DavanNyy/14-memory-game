@@ -237,6 +237,9 @@ public class Lauta {
         // TODO: Jos aukiOlevia ei ole 2, palauta false. Muuten vertaa kahden
         // auki olevan kortin haeMerkki()-tuloksia ja palauta true vain, jos ne ovat
         // samat.
+        if (aukiOlevia != 2) {
+            return false;
+        }
         String ensimmainen = kortit[ensimmaisenRivi][ensimmaisenSarake].haeMerkki();
         String toinen = kortit[toisenRivi][toisenSarake].haeMerkki();
         return ensimmainen.equals(toinen);
