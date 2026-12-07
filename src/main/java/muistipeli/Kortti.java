@@ -9,6 +9,11 @@ package muistipeli;
  */
 public class Kortti {
 
+    private final String merkki;
+    private boolean kuvapuoliYlos;
+
+    // KONSTRUKTORI KORTIN LUONTIIN
+
     // TODO: Lisää kentät:
     // - private final String merkki: kortin näkyvä merkki, esimerkiksi "A".
     //   Asetetaan konstruktorissa, eikä se muutu sen jälkeen.
@@ -25,7 +30,11 @@ public class Kortti {
         // TODO: Jos merkki on null, "" tai pelkkiä välilyöntejä (isBlank()),
         // heitä IllegalArgumentException. Muuten tallenna merkki kenttään.
         // Uusi kortti on kiinni: kuvapuoliYlos jää false.
-        throw new UnsupportedOperationException("TODO");
+        if(merkki == null || merkki.isBlank()) {
+            throw new IllegalArgumentException("Symboli puuttuu");
+        }
+        this.merkki = merkki;
+        this.kuvapuoliYlos = false;
     }
 
     /**
@@ -35,7 +44,7 @@ public class Kortti {
      */
     public String haeMerkki() {
         // TODO: Palauta kenttä merkki.
-        throw new UnsupportedOperationException("TODO");
+        return merkki;
     }
 
     /**
@@ -45,7 +54,7 @@ public class Kortti {
      */
     public boolean onkoKuvapuoliYlos() {
         // TODO: Palauta kenttä kuvapuoliYlos.
-        throw new UnsupportedOperationException("TODO");
+        return kuvapuoliYlos;
     }
 
     /**
@@ -53,7 +62,7 @@ public class Kortti {
      */
     public void kaannaYlos() {
         // TODO: Aseta kuvapuoliYlos todeksi. Toinen kutsu ei vaihda tilaa takaisin.
-        throw new UnsupportedOperationException("TODO");
+        kuvapuoliYlos = true;
     }
 
     /**
@@ -61,6 +70,6 @@ public class Kortti {
      */
     public void kaannaAlas() {
         // TODO: Aseta kuvapuoliYlos epätodeksi. Toinen kutsu ei vaihda tilaa takaisin.
-        throw new UnsupportedOperationException("TODO");
+        kuvapuoliYlos = false;
     }
 }
